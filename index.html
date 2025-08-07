@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 响应式设计核心标签 - 控制页面在移动设备上的显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    
+    <!-- 页面描述信息 -->
+    <meta name="description" content="谁是卧底在线游戏，支持6人游戏，手机电脑均可访问">
+    <meta name="keywords" content="谁是卧底,在线游戏,手机游戏,聚会游戏">
+    <meta name="author" content="游戏开发者">
+    
+    <!-- 移动端优化 -->
+    <meta name="format-detection" content="telephone=no, email=no, address=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="谁是卧底">
+    
+    <!-- 防止页面被缓存 -->
+    <meta http-equiv="cache-control" content="no-cache">
+    <meta http-equiv="expires" content="0">
+    <meta http-equiv="pragma" content="no-cache">
+    
+    <title>谁是卧底</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+        
+        .players-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .player-button {
+            padding: 25px 15px;
+            border: 3px solid #333;
+            background-color: #f0f0f0;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 10px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation; /* 优化触摸体验 */
+        }
+        
+        .player-button:hover {
+            background-color: #ddd;
+        }
+        
+        .player-button:active {
+            background-color: #ccc;
+            transform: scale(0.98);
+        }
+        
+        .restart-button {
+            font-size: 18px;
+            padding: 15px 30px;
+            border: 2px solid #333;
+            background-color: #007bff;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 30px;
+            touch-action: manipulation;
+        }
+        
+        .restart-button:hover {
+            background-color: #0056b3;
+        }
+        
+        .restart-button:active {
+            background-color: #004085;
+        }
+        
+        /* 手机横屏时的优化 */
+        @media (orientation: landscape) and (max-height: 500px) {
+            .players-container {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 600px;
+            }
+        }
+        
+        /* 大屏幕时的优化 */
+        @media (min-width: 768px) {
+            .players-container {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>谁是卧底游戏</h1>
+    <p>游戏人数：6人 | 卧底：1人 | 平民：5人</p>
+    <p>点击你的编号查看你的词汇：</p>
+
+    <div class="players-container">
+        <div class="player-button" onclick="showPlayerWord(1)">玩家1</div>
+        <div class="player-button" onclick="showPlayerWord(2)">玩家2</div>
+        <div class="player-button" onclick="showPlayerWord(3)">玩家3</div>
+        <div class="player-button" onclick="showPlayerWord(4)">玩家4</div>
+        <div class="player-button" onclick="showPlayerWord(5)">玩家5</div>
+        <div class="player-button" onclick="showPlayerWord(6)">玩家6</div>
+    </div>
+
+    <button class="restart-button" onclick="generateNewWords()">重新开始游戏</button>
+
+    <script>
+        // 游戏状态
+        let gameWords = {
+            civilian: '', // 平民词汇
+            spy: '',      // 卧底词汇
+            spyIndex: 0   // 卧底编号 (1-6)
+        };
+
+        // 初始化游戏
+        function initGame() {
+            generateNewWords();
+        }
+
+        // 生成新的词汇组合
+        function generateNewWords() {
+            // 随机选择卧底
+            gameWords.spyIndex = Math.floor(Math.random() * 6) + 1;
+            
+            // 模拟从大模型获取词汇（这里用预设词汇代替）
+            const wordPairs = [
+                { civilian: "苹果", spy: "橘子" },
+                { civilian: "医生", spy: "护士" },
+                { civilian: "老师", spy: "教授" },
+                { civilian: "猫咪", spy: "狗狗" },
+                { civilian: "汽车", spy: "火车" },
+                { civilian: "手机", spy: "电脑" },
+                { civilian: "咖啡", spy: "茶叶" },
+                { civilian: "大象", spy: "犀牛" },
+                { civilian: "钢笔", spy: "铅笔" },
+                { civilian: "电影", spy: "电视剧" }
+            ];
+            
+            const selectedPair = wordPairs[Math.floor(Math.random() * wordPairs.length)];
+            gameWords.civilian = selectedPair.civilian;
+            gameWords.spy = selectedPair.spy;
+        }
+
+        // 显示玩家词汇
+        function showPlayerWord(playerNumber) {
+            // 确定玩家是卧底还是平民
+            const isSpyPlayer = playerNumber === gameWords.spyIndex;
+            const playerWord = isSpyPlayer ? gameWords.spy : gameWords.civilian;
+            
+            // 使用简单的弹窗显示词汇
+            alert(`玩家${playerNumber}的词汇是：${playerWord}`);
+        }
+
+        // 页面加载完成后初始化游戏
+        window.onload = initGame;
+    </script>
+</body>
+</html>
